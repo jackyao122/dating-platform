@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loview - AI智能约会平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Effects -->
+        <div class="bg-gradient"></div>
+        <div class="bg-particles" id="particles"></div>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Page 1: Home - AI分身对话 -->
+            <section class="page active" id="page-home">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="ai-avatar-container">
+                            <div class="ai-avatar">
+                                <div class="ai-core"></div>
+                                <div class="ai-ring ring-1"></div>
+                                <div class="ai-ring ring-2"></div>
+                                <div class="ai-ring ring-3"></div>
+                            </div>
+                        </div>
+                        <div class="ai-info">
+                            <h2 class="ai-name">你的AI分身</h2>
+                            <p class="ai-status"><span class="status-dot"></span>在线 · 随时倾听</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <div class="mini-ai-avatar"></div>
+                            </div>
+                            <div class="message-content">
+                                <p>嗨～我是你的AI分身 ✨</p>
+                                <p>我会慢慢了解你，帮你找到合适的人。今天心情怎么样？有什么想聊的吗？</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" data-message="最近有点累，想找人聊聊">
+                            <span class="action-icon">😌</span>
+                            <span>想聊聊心情</span>
+                        </button>
+                        <button class="quick-action-btn" data-message="帮我看看有没有合适的人">
+                            <span class="action-icon">💫</span>
+                            <span>看看推荐</span>
+                        </button>
+                        <button class="quick-action-btn" data-message="我想更了解自己">
+                            <span class="action-icon">🔮</span>
+                            <span>探索自我</span>
+                        </button>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <input type="text" class="chat-input" id="chat-input" placeholder="和你的AI分身聊聊..." />
+                            <button class="send-btn" id="send-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Page 2: Discover - AI推荐匹配 -->
+            <section class="page" id="page-discover">
+                <div class="discover-container">
+                    <div class="discover-header">
+                        <h1 class="page-title">为你精选</h1>
+                        <p class="page-subtitle">基于我对你的了解，这几位可能很合适</p>
+                    </div>
+                    
+                    <div class="match-cards">
+                        <!-- Match Card 1 -->
+                        <div class="match-card" data-user="xiaoming">
+                            <div class="match-card-inner">
+                                <div class="match-photo">
+                                    <div class="photo-placeholder">
+                                        <span>小明</span>
+                                    </div>
+                                    <div class="match-score">
+                                        <span class="score-value">92%</span>
+                                        <span class="score-label">契合度</span>
+                                    </div>
+                                </div>
+                                <div class="match-info">
+                                    <h3 class="match-name">小明</h3>
+                                    <p class="match-basic">28岁 · 产品经理 · 北京</p>
+                                    <div class="ai-insight">
+                                        <div class="insight-icon">💡</div>
+                                        <p class="insight-text">你们都喜欢深夜思考人生，而且对旅行有相似的热情</p>
+                                    </div>
+                                    <div class="match-tags">
+                                        <span class="tag">旅行</span>
+                                        <span class="tag">摄影</span>
+                                        <span class="tag">咖啡</span>
+                                    </div>
+                                </div>
+                                <div class="match-actions">
+                                    <button class="chat-ai-btn" data-user="xiaoming">
+                                        <span class="btn-icon">🤖</span>
+                                        先和TA的AI聊聊
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Match Card 2 -->
+                        <div class="match-card" data-user="xiaoli">
+                            <div class="match-card-inner">
+                                <div class="match-photo">
+                                    <div class="photo-placeholder female">
+                                        <span>小丽</span>
+                                    </div>
+                                    <div class="match-score">
+                                        <span class="score-value">87%</span>
+                                        <span class="score-label">契合度</span>
+                                    </div>
+                                </div>
+                                <div class="match-info">
+                                    <h3 class="match-name">小丽</h3>
+                                    <p class="match-basic">26岁 · UI设计师 · 上海</p>
+                                    <div class="ai-insight">
+                                        <div class="insight-icon">💡</div>
+                                        <p class="insight-text">你们都是夜猫子，喜欢安静的周末和好看的电影</p>
+                                    </div>
+                                    <div class="match-tags">
+                                        <span class="tag">电影</span>
+                                        <span class="tag">设计</span>
+                                        <span class="tag">猫咪</span>
+                                    </div>
+                                </div>
+                                <div class="match-actions">
+                                    <button class="chat-ai-btn" data-user="xiaoli">
+                                        <span class="btn-icon">🤖</span>
+                                        先和TA的AI聊聊
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Match Card 3 -->
+                        <div class="match-card" data-user="xiaohua">
+                            <div class="match-card-inner">
+                                <div class="match-photo">
+                                    <div class="photo-placeholder">
+                                        <span>小华</span>
+                                    </div>
+                                    <div class="match-score">
+                                        <span class="score-value">85%</span>
+                                        <span class="score-label">契合度</span>
+                                    </div>
+                                </div>
+                                <div class="match-info">
+                                    <h3 class="match-name">小华</h3>
+                                    <p class="match-basic">30岁 · 软件工程师 · 深圳</p>
+                                    <div class="ai-insight">
+                                        <div class="insight-icon">💡</div>
+                                        <p class="insight-text">你们对科技都很感兴趣，可能会有聊不完的话题</p>
+                                    </div>
+                                    <div class="match-tags">
+                                        <span class="tag">科技</span>
+                                        <span class="tag">游戏</span>
+                                        <span class="tag">健身</span>
+                                    </div>
+                                </div>
+                                <div class="match-actions">
+                                    <button class="chat-ai-btn" data-user="xiaohua">
+                                        <span class="btn-icon">🤖</span>
+                                        先和TA的AI聊聊
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="refresh-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                        </svg>
+                        换一批推荐
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Page 3: AI Avatar Chat - 与对方AI分身聊天 -->
+            <section class="page" id="page-ai-chat">
+                <div class="ai-chat-container">
+                    <div class="ai-chat-header">
+                        <button class="back-btn" id="back-to-discover">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <div class="target-user-info">
+                            <div class="target-avatar">
+                                <div class="photo-placeholder small">
+                                    <span id="target-avatar-text">小明</span>
+                                </div>
+                                <div class="ai-badge">AI</div>
+                            </div>
+                            <div class="target-details">
+                                <h3 id="target-name">小明的AI分身</h3>
+                                <p class="ai-level">
+                                    <span class="level-icon">🔓</span>
+                                    <span id="ai-permission-level">可分享基本信息和兴趣爱好</span>
+                                </p>
+                            </div>
+                        </div>
+                        <button class="request-real-btn" id="request-real">
+                            <span>请求真人对话</span>
+                        </button>
+                    </div>
+                    
+                    <div class="ai-chat-messages" id="ai-chat-messages">
+                        <div class="chat-notice">
+                            <div class="notice-icon">ℹ️</div>
+                            <p>你正在和<strong>小明的AI分身</strong>聊天。AI会根据小明的资料和偏好回答，但有些问题可能需要问真人哦~</p>
+                        </div>
+                        
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <div class="mini-user-avatar">明</div>
+                            </div>
+                            <div class="message-content">
+                                <p>嗨！我是小明的AI分身 👋</p>
+                                <p>小明平时比较忙，让我先和你聊聊。你想了解他什么呢？</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="suggested-questions">
+                        <p class="suggest-label">试着问问：</p>
+                        <div class="suggest-btns">
+                            <button class="suggest-btn" data-question="他平时喜欢做什么？">他平时喜欢做什么？</button>
+                            <button class="suggest-btn" data-question="他理想的周末是怎样的？">理想的周末</button>
+                            <button class="suggest-btn" data-question="他对感情有什么期待？">感情期待</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <input type="text" class="chat-input" id="ai-chat-input" placeholder="问问TA的AI分身..." />
+                            <button class="send-btn" id="ai-send-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Page 4: Messages - 消息中心 -->
+            <section class="page" id="page-messages">
+                <div class="messages-container">
+                    <div class="messages-header">
+                        <h1 class="page-title">消息</h1>
+                        <div class="message-tabs">
+                            <button class="tab-btn active" data-tab="real">真人对话</button>
+                            <button class="tab-btn" data-tab="ai">AI代聊记录</button>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Notification Banner -->
+                    <div class="ai-notification">
+                        <div class="notif-icon">🤖</div>
+                        <div class="notif-content">
+                            <p class="notif-title">今天有 <strong>3人</strong> 和你的AI分身聊天了</p>
+                            <p class="notif-subtitle">有2个问题等你回答</p>
+                        </div>
+                        <button class="notif-action">查看</button>
+                    </div>
+                    
+                    <!-- Real Conversations Tab -->
+                    <div class="tab-content active" id="tab-real">
+                        <div class="conversation-list">
+                            <div class="conversation-item unread">
+                                <div class="conv-avatar">
+                                    <div class="photo-placeholder small female">
+                                        <span>丽</span>
+                                    </div>
+                                    <span class="online-indicator"></span>
+                                </div>
+                                <div class="conv-info">
+                                    <div class="conv-header">
+                                        <h4 class="conv-name">小丽</h4>
+                                        <span class="conv-time">刚刚</span>
+                                    </div>
+                                    <p class="conv-preview">那我们周末去那家咖啡店试试？</p>
+                                </div>
+                                <div class="unread-badge">1</div>
+                            </div>
+                            
+                            <div class="conversation-item">
+                                <div class="conv-avatar">
+                                    <div class="photo-placeholder small">
+                                        <span>明</span>
+                                    </div>
+                                </div>
+                                <div class="conv-info">
+                                    <div class="conv-header">
+                                        <h4 class="conv-name">小明</h4>
+                                        <span class="conv-time">昨天</span>
+                                    </div>
+                                    <p class="conv-preview">好的，期待下次聊天~</p>
+                                </div>
+                            </div>
+                            
+                            <div class="conversation-item">
+                                <div class="conv-avatar">
+                                    <div class="photo-placeholder small">
+                                        <span>华</span>
+                                    </div>
+                                </div>
+                                <div class="conv-info">
+                                    <div class="conv-header">
+                                        <h4 class="conv-name">小华</h4>
+                                        <span class="conv-time">3天前</span>
+                                    </div>
+                                    <p class="conv-preview">那个游戏确实很好玩！</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Conversations Tab -->
+                    <div class="tab-content" id="tab-ai">
+                        <div class="ai-summary-list">
+                            <div class="ai-summary-card">
+                                <div class="summary-header">
+                                    <div class="summary-avatar">
+                                        <div class="photo-placeholder small">
+                                            <span>杰</span>
+                                        </div>
+                                    </div>
+                                    <div class="summary-info">
+                                        <h4>小杰 和你的AI分身聊了</h4>
+                                        <span class="summary-time">2小时前</span>
+                                    </div>
+                                </div>
+                                <div class="summary-content">
+                                    <p>询问了你的工作情况和周末安排，对你的旅行经历很感兴趣</p>
+                                </div>
+                                <div class="question-left">
+                                    <div class="question-icon">❓</div>
+                                    <p>"你最难忘的一次旅行是哪里？"</p>
+                                    <button class="answer-btn">回答这个问题</button>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-summary-card">
+                                <div class="summary-header">
+                                    <div class="summary-avatar">
+                                        <div class="photo-placeholder small female">
+                                            <span>雪</span>
+                                        </div>
+                                    </div>
+                                    <div class="summary-info">
+                                        <h4>小雪 和你的AI分身聊了</h4>
+                                        <span class="summary-time">5小时前</span>
+                                    </div>
+                                </div>
+                                <div class="summary-content">
+                                    <p>聊了很多关于电影和音乐的话题，似乎和你品味相似</p>
+                                </div>
+                                <div class="question-left">
+                                    <div class="question-icon">❓</div>
+                                    <p>"你最近在听什么歌？"</p>
+                                    <button class="answer-btn">回答这个问题</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Page 5: Square - 广场社区 -->
+            <section class="page" id="page-square">
+                <div class="square-container">
+                    <div class="square-header">
+                        <h1 class="page-title">广场</h1>
+                        <div class="topic-filters">
+                            <button class="topic-btn active">全部</button>
+                            <button class="topic-btn">日常</button>
+                            <button class="topic-btn">旅行</button>
+                            <button class="topic-btn">美食</button>
+                            <button class="topic-btn">电影</button>
+                        </div>
+                    </div>
+                    
+                    <div class="posts-feed">
+                        <!-- Post 1 -->
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">
+                                    <div class="photo-placeholder small female">
+                                        <span>雨</span>
+                                    </div>
+                                </div>
+                                <div class="post-user-info">
+                                    <h4>小雨</h4>
+                                    <span>2小时前 · 北京</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p>周末去了一家超棒的咖啡店，拿铁的拉花太好看了不舍得喝 ☕️ 有人知道这家店吗？</p>
+                                <div class="post-image-placeholder">
+                                    <span>📷 咖啡店照片</span>
+                                </div>
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action-btn like-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span>128</span>
+                                </button>
+                                <button class="post-action-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span>24</span>
+                                </button>
+                                <button class="post-action-btn interested-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <span>感兴趣</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 2 -->
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">
+                                    <div class="photo-placeholder small">
+                                        <span>凯</span>
+                                    </div>
+                                </div>
+                                <div class="post-user-info">
+                                    <h4>阿凯</h4>
+                                    <span>5小时前 · 上海</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p>最近在追《繁花》，真的太好看了！有一起追剧的吗？每天都在期待更新 📺</p>
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action-btn like-btn liked">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span>256</span>
+                                </button>
+                                <button class="post-action-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span>89</span>
+                                </button>
+                                <button class="post-action-btn interested-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <span>感兴趣</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 3 -->
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">
+                                    <div class="photo-placeholder small female">
+                                        <span>婷</span>
+                                    </div>
+                                </div>
+                                <div class="post-user-info">
+                                    <h4>小婷</h4>
+                                    <span>昨天 · 杭州</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p>终于把驾照考下来了！🎉 虽然科目二考了三次...但胜利终将属于我！接下来就是攒钱买车了 🚗</p>
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action-btn like-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span>89</span>
+                                </button>
+                                <button class="post-action-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span>15</span>
+                                </button>
+                                <button class="post-action-btn interested-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <span>感兴趣</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Create Post FAB -->
+                    <button class="create-post-fab">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Page 6: Profile - 个人中心 -->
+            <section class="page" id="page-profile">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">
+                            <div class="photo-placeholder large">
+                                <span>我</span>
+                            </div>
+                            <button class="edit-avatar-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                    <circle cx="12" cy="13" r="4"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <h2 class="profile-name">用户昵称</h2>
+                        <p class="profile-bio">这里是个人签名，让别人更了解你...</p>
+                    </div>
+                    
+                    <!-- Self Understanding Progress -->
+                    <div class="understanding-card">
+                        <div class="understanding-header">
+                            <h3>自我了解度</h3>
+                            <span class="understanding-level">Level 3</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <p class="progress-text">你的AI分身已经对你有了不少了解~</p>
+                        
+                        <div class="weekly-insights">
+                            <h4>本周洞察</h4>
+                            <div class="insight-items">
+                                <div class="insight-item">
+                                    <span class="insight-icon">🎬</span>
+                                    <p>你似乎对文艺电影很感兴趣</p>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-icon">🌙</span>
+                                    <p>你最近活跃时间多在晚上9点后</p>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-icon">💭</span>
+                                    <p>你更喜欢有深度对话的人</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Settings -->
+                    <div class="settings-card">
+                        <h3>AI分身设置</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>信息分享级别</h4>
+                                <p>控制AI分身可以分享的内容</p>
+                            </div>
+                            <select class="setting-select">
+                                <option value="1">仅基本信息</option>
+                                <option value="2" selected>基本信息 + 兴趣爱好</option>
+                                <option value="3">较为开放</option>
+                                <option value="4">完全信任</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>主动推荐</h4>
+                                <p>允许AI主动向你推荐可能合适的人</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>代聊通知</h4>
+                                <p>有人和你的AI分身聊天时通知你</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Settings -->
+                    <div class="menu-list">
+                        <button class="menu-item">
+                            <span class="menu-icon">👤</span>
+                            <span class="menu-text">编辑资料</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                        <button class="menu-item">
+                            <span class="menu-icon">🔒</span>
+                            <span class="menu-text">隐私设置</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                        <button class="menu-item">
+                            <span class="menu-icon">📊</span>
+                            <span class="menu-text">活动记录</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                        <button class="menu-item">
+                            <span class="menu-icon">❓</span>
+                            <span class="menu-text">帮助与反馈</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="home">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <span>AI分身</span>
+            </button>
+            <button class="nav-item" data-page="discover">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                    </svg>
+                </div>
+                <span>发现</span>
+            </button>
+            <button class="nav-item" data-page="messages">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <span class="nav-badge">3</span>
+                </div>
+                <span>消息</span>
+            </button>
+            <button class="nav-item" data-page="square">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="3" y1="9" x2="21" y2="9"/>
+                        <line x1="9" y1="21" x2="9" y2="9"/>
+                    </svg>
+                </div>
+                <span>广场</span>
+            </button>
+            <button class="nav-item" data-page="profile">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <span>我的</span>
+            </button>
+        </nav>
+    </div>
+    
+    <!-- Request Real Person Modal -->
+    <div class="modal" id="request-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>请求真人对话</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="request-preview">
+                    <div class="photo-placeholder">
+                        <span>明</span>
+                    </div>
+                    <p>发送请求给 <strong>小明</strong></p>
+                </div>
+                <p class="modal-desc">对方会收到你的请求通知。如果TA同意，你们就可以直接聊天了~</p>
+                <textarea class="request-message" placeholder="附上一句话吧...（可选）"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancel-request">取消</button>
+                <button class="btn-primary" id="confirm-request">发送请求</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
